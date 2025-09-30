@@ -4,8 +4,15 @@ from math import *
 from ctypes import *
 import os
 # compilation
-# g++ -fPIC -shared -o libszm.so szm.c
-lizm = CDLL(os.path.abspath('libszm.so'))
+# Linux: g++ -fPIC -shared -o libszm.so szm.c
+# Windows: g++ -shared -static -o libszm.dll szm.c
+if os.name == 'nt':  # Windows
+    try:
+        lizm = CDLL(os.path.abspath('libszm.dll'))
+    except:
+        lizm = WinDLL(os.path.abspath('libszm.dll'))
+else:  # Linux/Unix
+    lizm = CDLL(os.path.abspath('libszm.so'))
 
 lizm.szm.argtypes = (POINTER(c_ushort),c_int,c_int,
                         POINTER(c_float),POINTER(c_float),
